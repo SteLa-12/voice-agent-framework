@@ -147,3 +147,7 @@ ai_agents/agents/voice-agent/tenapp/ten_packages/extension/*
 !ai_agents/agents/voice-agent/tenapp/ten_packages/extension/agora_rtc
 !ai_agents/agents/voice-agent/tenapp/ten_packages/extension/main_jev_python
 !ai_agents/agents/voice-agent/tenapp/ten_packages/extension/main_python
+ai_agents/agents/ten_packages/extension/backchannel_generation_python/prediction-model/config.json
+ai_agents/agents/ten_packages/extension/backchannel_generation_python/prediction-model/model.safetensors
+ai_agents/agents/ten_packages/extension/backchannel_generation_python/prediction-model/tokenizer_config.json
+ai_agents/agents/ten_packages/extension/backchannel_generation_python/prediction-model/tokenizer.json

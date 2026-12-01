@@ -62,6 +62,12 @@
     },
     {
       "path": "../../ten_packages/extension/ten_vad_python"
+    },
+    {
+      "path": "../../ten_packages/extension/backchannel_generation_python"
+    },
+    {
+      "path": "../../ten_packages/extension/pepper_movement_python"
     }
   ],
   "scripts": {

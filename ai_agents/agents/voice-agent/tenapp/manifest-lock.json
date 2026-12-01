@@ -4,8 +4,8 @@
     {
       "type": "system",
       "name": "ten_runtime_go",
-      "version": "0.11.73",
-      "hash": "e097574f439f034111574dc0599036e095f4e3d9db40addabbd0f7e3388853b9",
+      "version": "0.11.77",
+      "hash": "5efaf9436a29ac18efcd27bb0be396e4e19bda11584437a1437e6b6d5f98f1b3",
       "dependencies": [
         {
           "type": "system",
@@ -44,8 +44,8 @@
     {
       "type": "system",
       "name": "ten_ai_base",
-      "version": "0.7.62",
-      "hash": "a0321e56ccd1b9c630c92c6c03d7e6f5db53ba2dbed81b45a860c59db2bc653c",
+      "version": "0.7.66",
+      "hash": "b273cafc1feee21385bc6823139a02289bbc1d6c45dd4234752315e652d0dbc1",
       "dependencies": [
         {
           "type": "system",
@@ -285,10 +285,36 @@
       "path": "../../ten_packages/extension/ten_vad_python"
     },
     {
+      "type": "extension",
+      "name": "backchannel_generation_python",
+      "version": "0.11.53",
+      "hash": "993c0d6cfe5c32bc0730620e85332e83386556d585d7c08808d3755fba097f33",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/backchannel_generation_python"
+    },
+    {
+      "type": "extension",
+      "name": "pepper_movement_python",
+      "version": "0.11.62",
+      "hash": "1e7ee83df203fb2133cd2ca7072e60597b45ad1409161a6665e27e12c5ac78ce",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/pepper_movement_python"
+    },
+    {
       "type": "system",
       "name": "ten_runtime_python",
-      "version": "0.11.73",
-      "hash": "283678324222bd9ed7e52ff36394fee38abb1fc960b57b8146f8e756d65056bd",
+      "version": "0.11.77",
+      "hash": "0d859d88d5aa9a35a8f5011e99bbf1d5b6dbe1cc6b677d81ef9e85638ef8b647",
       "dependencies": [
         {
           "type": "system",
@@ -309,8 +335,8 @@
     {
       "type": "system",
       "name": "ten_runtime",
-      "version": "0.11.73",
-      "hash": "33a763f1a571a8136fe1cf2fcc2f114cf2b36bc093ed8092a072f7f58b399103",
+      "version": "0.11.77",
+      "hash": "6c226bfeea47789be5ed26955c277df3db2ece6b238114845e122f90ea8e205d",
       "supports": [
         {
           "os": "linux",
@@ -333,8 +359,8 @@
     {
       "type": "addon_loader",
       "name": "python_addon_loader",
-      "version": "0.11.73",
-      "hash": "e29182e7f988636e6c6511e70c7be7c7d5449002db28843385f1763787a90ef5",
+      "version": "0.11.77",
+      "hash": "1164ff385c0f962ad6486f3f193880a8f9d0030a9bcbab68c1dec646c5582fe3",
       "dependencies": [
         {
           "type": "system",

@@ -1,6 +1,7 @@
 import asyncio
 import os
 from dataclasses import dataclass
+from time import monotonic
 from typing import Optional
 
 from typesafe_sdk import AsyncTypeSafeClient, Noul, NoulCriteria, SystemOneResponse
@@ -184,9 +185,17 @@ class JevClient:
             raise ValueError(f"Unknown Jev questions: {sorted(unknown_questions)}")
 
         if not questions:
+            self.ten_env.log_info("[Jev] api_skipped reason=no_questions")
             return JevPrediction()
 
-        self.ten_env.log_debug(f"Getting prediction for utterance: {snapshot.user_transcript}")
+        correlation = f"turn_epoch={snapshot.turn_epoch} version={snapshot.version}"
+        started_at = monotonic()
+        self.ten_env.log_info(
+            f"[Jev] api_request_started {correlation} "
+            f"questions={sorted(questions)} timeout_ms={self.jev_timeout_ms} "
+            f"user_chars={len(snapshot.user_transcript)} "
+            f"agent_chars={len(snapshot.last_agent_utterance)}"
+        )
         selected_questions = {
             name: QUESTIONS[name] for name in QUESTIONS if name in questions
         }
@@ -207,14 +216,26 @@ class JevClient:
             )
         except asyncio.TimeoutError:
             self.ten_env.log_error(
-                f"Jev prediction timed out after {self.jev_timeout_ms} ms"
+                f"[Jev] api_timeout {correlation} "
+                f"timeout_ms={self.jev_timeout_ms} "
+                f"elapsed_ms={round((monotonic() - started_at) * 1000)}"
             )
             return None
+        except asyncio.CancelledError:
+            self.ten_env.log_info(f"[Jev] api_cancelled {correlation}")
+            raise
         except Exception as exc:
-            self.ten_env.log_error(f"Jev prediction failed: {exc}")
+            self.ten_env.log_error(
+                f"[Jev] api_failed {correlation} "
+                f"error_type={type(exc).__name__} "
+                f"elapsed_ms={round((monotonic() - started_at) * 1000)}"
+            )
             return None
 
-        self.ten_env.log_debug(
-            f"Received response from Jev API: {response.model_dump_json()}"
+        prediction = JevPrediction.from_response(response)
+        self.ten_env.log_info(
+            f"[Jev] api_request_completed {correlation} "
+            f"elapsed_ms={round((monotonic() - started_at) * 1000)} "
+            f"scores={vars(prediction)}"
         )
-        return JevPrediction.from_response(response)
+        return prediction

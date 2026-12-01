@@ -107,13 +107,20 @@ class BackchannelPlayer:
         """
 		available = [clip for group in self.clips.values() for clip in group]
 		if not available:
+			ten_env.log_warn("[Jev] playback_skipped reason=no_clips_loaded")
 			return False
 		if self.is_playing:
+			ten_env.log_warn("[Jev] playback_rejected reason=already_playing")
 			raise Exception("Another backchannel audio file is already playing.")
 
 		choices = [clip for clip in available if clip.path != self._last_clip_path]
 		clip = random.choice(choices or available)
 		self._last_clip_path = clip.path
+		ten_env.log_info(
+			f"[Jev] playback_selected clip={clip.path.name} "
+			f"category={clip.category} bytes={len(clip.data)} "
+			f"sample_rate={self.config.backchannel_sample_rate}"
+		)
 		self._task = asyncio.create_task(self._play_clip(ten_env, clip.data))
 		self._task.add_done_callback(self._clear_task)
 		return True
@@ -126,8 +133,25 @@ class BackchannelPlayer:
         """
 		if self._task is task:
 			self._task = None
+		if not task.cancelled():
+			task.exception()
 
 	async def _play_clip(self, ten_env: AsyncTenEnv, audio_data: bytes) -> None:
+		ten_env.log_info(f"[Jev] playback_started bytes={len(audio_data)}")
+		try:
+			await self._stream_clip(ten_env, audio_data)
+		except asyncio.CancelledError:
+			ten_env.log_info("[Jev] playback_cancelled")
+			raise
+		except Exception as exc:
+			ten_env.log_error(
+				f"[Jev] playback_failed error_type={type(exc).__name__}"
+			)
+			raise
+		else:
+			ten_env.log_info("[Jev] playback_completed")
+
+	async def _stream_clip(self, ten_env: AsyncTenEnv, audio_data: bytes) -> None:
 		"""Playing loop, which continuously sends the next audio chunk to the receiving extension.
 
         Args:
@@ -155,7 +179,12 @@ class BackchannelPlayer:
 			buf = audio_frame.lock_buf()
 			buf[:] = chunk
 			audio_frame.unlock_buf(buf)
-			await ten_env.send_audio_frame(audio_frame)
+			error = await ten_env.send_audio_frame(audio_frame)
+			if error is not None:
+				ten_env.log_error(
+					f"[Jev] audio_frame_send_failed offset={offset} "
+					f"error_type={type(error).__name__}"
+				)
 
 			if offset + len(chunk) < len(audio_data):
 				await asyncio.sleep(len(chunk) / self.bytes_per_second)

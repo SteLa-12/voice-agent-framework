@@ -1,0 +1,154 @@
+{
+  "type": "extension",
+  "name": "backchannel_generation_python",
+  "version": "0.11.53",
+  "display_name": {
+    "locales": {
+      "en-US": {
+        "content": "Rule-based backchannel generation module"
+      }
+    }
+  },
+  "description": {
+    "locales": {
+      "en-US": {
+        "content": "Using simple heuristics based on pitch and silence detection, this module generates backchannel signals in real-time during conversations. It can be used as a template for building more complex backchannel generation systems or for educational purposes to understand the basics of audio processing for conversational agents."
+      }
+    }
+  },
+  "readme": {
+    "locales": {
+      "en-US": {
+        "import_uri": "docs/README.en-US.md"
+      }
+    }
+  },
+  "tags": [
+    "python",
+    "template"
+  ],
+  "dependencies": [
+    {
+      "type": "system",
+      "name": "ten_runtime_python",
+      "version": "0.11.53"
+    }
+  ],
+  "package": {
+    "include": [
+      "manifest.json",
+      "property.json",
+      "pyproject.toml",
+      "tests/**.py",
+      "tests/pyproject.toml",
+      "tests/bin/*",
+      "requirements.txt",
+      "docs/**",
+      ".vscode/**"
+    ]
+  },
+  "api": {
+    "property": {
+      "properties": {
+        "backchannel_intensity": {
+          "type": "float32"
+        },
+        "pitch_fall_threshold_hz": {
+          "type": "float32"
+        },
+        "frame_rate": {
+          "type": "int64"
+        },
+        "chunk_size": {
+          "type": "int64"
+        },
+        "silence_threshold": {
+          "type": "float32"
+        },
+        "pause_req_ms": {
+          "type": "int64"
+        },
+        "speech_req_ms": {
+          "type": "int64"
+        },
+        "pitch_window_ms": {
+          "type": "int64"
+        },
+        "pitch_shift_hz": {
+          "type": "float32"
+        },
+        "bc_cooldown_ms": {
+          "type": "int64"
+        },
+        "volume_factor": {
+          "type": "float32"
+        },
+        "multiclass_prediction": {
+          "type": "bool"
+        },
+        "pepper_connected": {
+          "type": "bool"
+        },
+        "params": {
+            "type": "object",
+            "properties": {
+              "language": {
+                  "type": "string"
+              },
+              "voice_id": {
+                  "type": "string"
+              }
+            }
+        }
+      }
+    },
+    "audio_frame_in": [
+      {
+        "name": "pcm_frame"
+      }
+    ],
+    "audio_frame_out": [
+      {
+        "name": "pcm_frame"
+      }
+    ],
+    "cmd_in": [
+      {
+        "name": "start_of_sentence"
+      },
+      {
+        "name": "end_of_sentence"
+      }
+    ],
+    "data_in": [
+      {
+        "name": "asr_result"
+      },
+      {
+        "name": "user_info",
+        "property": {
+          "properties": {
+            "language": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "data_out": [
+      {
+        "name": "backchannel",
+        "property": {
+          "properties": {
+            "backchannel_type": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "tests/bin/start"
+  }
+}

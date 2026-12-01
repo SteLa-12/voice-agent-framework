@@ -1,0 +1,79 @@
+{
+  "type": "extension",
+  "name": "pepper_movement_python",
+  "version": "0.11.62",
+  "display_name": {
+    "locales": {
+      "en-US": {
+        "content": "Movement generation module for Pepper robot"
+      }
+    }
+  },
+  "description": {
+    "locales": {
+      "en-US": {
+        "content": "Extension to generate movement commands for the Pepper robot based on the detected backchannel signals. This module can be used to make Pepper nod or perform other simple movements in response to the user's speech patterns, enhancing the naturalness of interactions."
+      }
+    }
+  },
+  "tags": [
+    "python",
+    "template"
+  ],
+  "dependencies": [
+    {
+      "type": "system",
+      "name": "ten_runtime_python",
+      "version": "0.11.62"
+    }
+  ],
+  "package": {
+    "include": [
+      "manifest.json",
+      "property.json",
+      "pyproject.toml",
+      "tests/**.py",
+      "tests/pyproject.toml",
+      "tests/bin/*",
+      "requirements.txt",
+      "docs/**",
+      ".vscode/**"
+    ]
+  },
+  "api": {
+    "property": {
+      "properties": {
+        "ip_address": {
+          "type": "string"
+        },
+        "bridge_host": {
+          "type": "string"
+        },
+        "bridge_port": {
+          "type": "int64"
+        },
+        "pepper_ssh_user": {
+          "type": "string"
+        }
+      }
+    },
+    "data_in": [
+      {
+        "name": "text_movement",
+        "property": {
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "backchannel_movement"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "tests/bin/start"
+  }
+}
