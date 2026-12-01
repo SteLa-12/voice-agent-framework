@@ -1,0 +1,8 @@
+{
+  "prefix_padding_ms": 120,
+  "silence_duration_ms": 1000,
+  "vad_threshold": 0.5,
+  "hop_size_ms": 32,
+  "dump": false,
+  "dump_path": ""
+}

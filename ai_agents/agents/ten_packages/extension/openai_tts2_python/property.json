@@ -1,1 +1,11 @@
-{}
+{
+  "dump": false,
+  "dump_path": "/tmp/openai_tts_dump",
+  "params": {
+    "api_key": "${env:OPENAI_API_KEY|}",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "speed": 1.0,
+    "instructions": ""
+  }
+}

@@ -6,7 +6,7 @@
         {
           "matchers": [
             {
-              "level": "info"
+              "level": "warn"
             }
           ],
           "formatter": {

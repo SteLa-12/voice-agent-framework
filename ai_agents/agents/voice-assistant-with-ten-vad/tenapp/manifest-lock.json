@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "type": "system",
+      "name": "ten_runtime_go",
+      "version": "0.11.77",
+      "hash": "5efaf9436a29ac18efcd27bb0be396e4e19bda11584437a1437e6b6d5f98f1b3",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime"
+        }
+      ],
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "type": "extension",
+      "name": "agora_rtc",
+      "version": "0.23.9-t1",
+      "hash": "6f08c87c362d30bbfd831899435fec06982a2924bd9cc0f5cb7e936974bf5731",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime"
+        },
+        {
+          "type": "system",
+          "name": "agora_rtc_sdk"
+        }
+      ],
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "name": "ten_ai_base",
+      "version": "0.7.66",
+      "hash": "b273cafc1feee21385bc6823139a02289bbc1d6c45dd4234752315e652d0dbc1",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ]
+    },
+    {
+      "type": "extension",
+      "name": "streamid_adapter",
+      "version": "0.2.1",
+      "hash": "9bd513b0d1032485ada19b7288c77e21ba01d621af91dd671c3bb2fbed36e670",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/streamid_adapter"
+    },
+    {
+      "type": "extension",
+      "name": "deepgram_asr_python",
+      "version": "0.5.4",
+      "hash": "73f0066278bcc6e3dad542c9adca926af19d283d1492babbff45f0e5b15049e9",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/deepgram_asr_python"
+    },
+    {
+      "type": "extension",
+      "name": "google_asr_python",
+      "version": "0.2.6",
+      "hash": "f9297d374648d33ffa3e265c220e99edec71a517c92d907ea5dee01812e913c2",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/google_asr_python"
+    },
+    {
+      "type": "extension",
+      "name": "openai_asr_python",
+      "version": "0.3.7",
+      "hash": "a7705b061e94fbdf5f958c5d0d075951c14822359998d88e9fd3b3507230cfef",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/openai_asr_python"
+    },
+    {
+      "type": "extension",
+      "name": "openai_llm2_python",
+      "version": "0.2.3",
+      "hash": "83d1c9cb728eeff525ec85cd308f09f07072d7aeb298c78c9aacd1dbb20a54e7",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/openai_llm2_python"
+    },
+    {
+      "type": "extension",
+      "name": "elevenlabs_tts2_python",
+      "version": "0.4.3",
+      "hash": "92b449d50d04855ff522042bcf33fe8821c4e3d677913af8cd84b45a3318a4cc",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/elevenlabs_tts2_python"
+    },
+    {
+      "type": "extension",
+      "name": "google_tts_python",
+      "version": "0.4.5",
+      "hash": "8610096b2e5a929ad86f794b3fdc9c4fc90c662f6d19e157b578142d582017ba",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/google_tts_python"
+    },
+    {
+      "type": "extension",
+      "name": "openai_tts2_python",
+      "version": "0.7.0",
+      "hash": "c33299e2e7c2934046229e758c9acde09c4cd14da21d92aa0b4d43d1ffce270b",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        },
+        {
+          "type": "system",
+          "name": "ten_ai_base"
+        }
+      ],
+      "path": "../../ten_packages/extension/openai_tts2_python"
+    },
+    {
+      "type": "extension",
+      "name": "message_collector2",
+      "version": "0.2.1",
+      "hash": "41071d407402c084aa504675199ad2940672fc135400e92e596ac20b6f75dfbd",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/message_collector2"
+    },
+    {
+      "type": "extension",
+      "name": "weatherapi_tool_python",
+      "version": "0.1.1",
+      "hash": "284202626f01d235dab90545413075d91801a24bc7d2b375cb3408ecfc6b7c5d",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/weatherapi_tool_python"
+    },
+    {
+      "type": "extension",
+      "name": "ten_vad_python",
+      "version": "0.2.2",
+      "hash": "c09060a217f31b772b5754f949b63146fc0d8a3d8aed5f5ece80a04fdf0ca9f0",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/ten_vad_python"
+    },
+    {
+      "type": "extension",
+      "name": "backchannel_generation_python",
+      "version": "0.11.53",
+      "hash": "993c0d6cfe5c32bc0730620e85332e83386556d585d7c08808d3755fba097f33",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/backchannel_generation_python"
+    },
+    {
+      "type": "extension",
+      "name": "pepper_movement_python",
+      "version": "0.11.62",
+      "hash": "1e7ee83df203fb2133cd2ca7072e60597b45ad1409161a6665e27e12c5ac78ce",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/pepper_movement_python"
+    },
+    {
+      "type": "extension",
+      "name": "silero_vad_python",
+      "version": "0.1.0",
+      "hash": "3d9625512c5f3eaba435ca686a2d7c7ecda43f8cfdd58b9082170ad8afc203c5",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "path": "../../ten_packages/extension/silero_vad_python"
+    },
+    {
+      "type": "system",
+      "name": "ten_runtime_python",
+      "version": "0.11.77",
+      "hash": "0d859d88d5aa9a35a8f5011e99bbf1d5b6dbe1cc6b677d81ef9e85638ef8b647",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime"
+        },
+        {
+          "type": "addon_loader",
+          "name": "python_addon_loader"
+        }
+      ],
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "name": "ten_runtime",
+      "version": "0.11.77",
+      "hash": "6c226bfeea47789be5ed26955c277df3db2ece6b238114845e122f90ea8e205d",
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "type": "system",
+      "name": "agora_rtc_sdk",
+      "version": "4.4.32-141",
+      "hash": "d0a96b4672127492eee249f123750638071f9bcb673b5371320c8e16cdaff1b5",
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    },
+    {
+      "type": "addon_loader",
+      "name": "python_addon_loader",
+      "version": "0.11.77",
+      "hash": "1164ff385c0f962ad6486f3f193880a8f9d0030a9bcbab68c1dec646c5582fe3",
+      "dependencies": [
+        {
+          "type": "system",
+          "name": "ten_runtime"
+        },
+        {
+          "type": "system",
+          "name": "ten_runtime_python"
+        }
+      ],
+      "supports": [
+        {
+          "os": "linux",
+          "arch": "x64"
+        }
+      ]
+    }
+  ]
+}

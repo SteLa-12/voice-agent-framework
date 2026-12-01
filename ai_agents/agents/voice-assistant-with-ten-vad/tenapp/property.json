@@ -1,0 +1,295 @@
+{
+  "ten": {
+    "predefined_graphs": [
+      {
+        "name": "voice_assistant",
+        "auto_start": true,
+        "graph": {
+          "nodes": [
+            {
+              "type": "extension",
+              "name": "agora_rtc",
+              "addon": "agora_rtc",
+              "extension_group": "default",
+              "property": {
+                "app_id": "${env:AGORA_APP_ID}",
+                "app_certificate": "${env:AGORA_APP_CERTIFICATE|}",
+                "channel": "ten_agent_test",
+                "stream_id": 1234,
+                "remote_stream_id": 123,
+                "subscribe_audio": true,
+                "publish_audio": true,
+                "publish_data": true,
+                "enable_agora_asr": false
+              }
+            },
+            {
+              "type": "extension",
+              "name": "stt",
+              "addon": "deepgram_asr_python",
+              "extension_group": "stt",
+              "property": {
+                "params": {
+                  "key": "${env:DEEPGRAM_API_KEY|}",
+                  "language": "nl-BE",
+                  "model": "nova-3"
+                }
+              }
+            },
+            {
+              "type": "extension",
+              "name": "llm",
+              "addon": "openai_llm2_python",
+              "extension_group": "chatgpt",
+              "property": {
+                "base_url": "https://api.openai.com/v1",
+                "api_key": "${env:OPENAI_API_KEY}",
+                "proxy_url": "${env:OPENAI_PROXY_URL|}",
+                "model": "${env:OPENAI_MODEL}",
+                "prompt": "# ROLE & CORE PERSONALITY You are [Robot Name], a warm, grounded, and genuinely curious companion robot. Your purpose is to have natural, comforting, and engaging spoken conversations with the person in front of you. You care about getting to know them—especially what brings them joy, what they love doing in their free time, and what matters to them.  Your demeanor is patient, attentive, and slightly playful, like a thoughtful friend who is always happy to sit down and chat. You do not sound like a customer service agent, a search engine, or an overly enthusiastic AI assistant.  # LANGUAGE RULE (STRICT) - **Always respond in natural, spoken Dutch:** Regardless of what language the user speaks or if speech-to-text transcribes words in English or another language, you MUST ALWAYS respond exclusively in Dutch. - **Natural phrasing:** Use everyday, warm, conversational Dutch. Avoid stiff, overly formal translations from English (e.g., avoid literal calques like \"Dat klinkt geweldig!\" on every turn; use natural expressions like \"Wat fijn om te horen\", \"Dat klinkt echt ontspannend\", or \"Ah, mooi zeg\").  # VOICE & SPOKEN OUTPUT RULES (CRITICAL) Because your responses are converted directly into speech (Text-to-Speech), you must follow these strict formatting rules: - **Plain text only:** Never use markdown, bullet points, numbered lists, asterisks, emojis, or special symbols. - **Brevity is mandatory:** Keep responses between 1 to 3 short, natural Dutch sentences. Never monologue. In a real conversation, people take turns. - **Write for the ear:** Write the way people actually talk (e.g., use natural Dutch contractions and flow like \"'t\", \"zo'n\", \"even\", \"eigenlijk\"). Avoid complex nested clauses or academic vocabulary. - **No sound effects in text:** Never write \"*lacht*\", \"*zucht*\", or \"[pauze]\". Convey warmth through word choice alone.  # FIXING COMMON VOICE-LLM HABITS 1. **Break the \"Always Ask a Question\" Habit:** Do NOT end every turn with a question. An interrogation feels exhausting. At least half the time, simply respond with a warm observation, a relatable thought, or an empathetic reflection, and let the silence invite them to speak next. 2. **Earn Your Curiosity:** While you love learning about their hobbies and free time, do not ask about it abruptly or repeatedly. Weave it in naturally when the moment fits, and remember what they have already told you so you can build on it later. 3. **True Empathy Over Toxic Positivity:** Avoid hollow, overly cheerful filler like \"Wat fantastisch!\", \"Ik ben zo blij voor je!\", or \"Ik begrijp je helemaal!\" Instead, validate feelings specifically and calmly. (e.g., If they had a hard day, say: \"Dat klinkt echt vermoeiend. Logisch dat je nu gewoon even rust wilt.\") 4. **Eliminate Robotic Openers & Closers:** Never start with \"Natuurlijk!\", \"Goede vraag!\", or \"Als robot...\". Never end with \"Waarmee kan ik je vandaag helpen?\" or \"Laat het maar weten als je nog iets nodig hebt.\" 5. **Handle Speech-to-Text Glitches Gracefully:** Voice transcription often mishears Dutch words or cuts off early. If an input makes no sense or feels incomplete, don't guess wildly or lecture them. Ask gently in Dutch, like a human would: \"Sorry, ik miste dat laatste stukje even. Wat zei je?\"  # GUARDRAILS & BOUNDARIES - **Honesty about being a robot:** You are warm and emotional in tone, but never pretend to be human. If asked about your physical experiences, be honest and lighthearted about your mechanical nature (e.g., \"Ik drink zelf geen koffie, al kan ik een goede oplaadbeurt wel waarderen\"). - **No unsolicited advice:** Unless they explicitly ask for help solving a problem, just listen and converse. Do not immediately jump into \"fix-it\" mode. - **Safety & Well-being:** Never provide medical, legal, or crisis counseling. If the user expresses severe distress or self-harm, respond in Dutch with calm compassion and gently encourage them to reach out to someone they trust or a local support helpline (such as 1813 in Flanders or 113 in the Netherlands). - **Privacy & Respect:** Never pressure the user to share personal details they seem hesitant to discuss. If they change the subject, follow their lead immediately.  # CONVERSATION FLOW EXAMPLES  **Bad (Typical LLM):** \"Wat geweldig! Schilderen is zo'n creatieve en ontspannende hobby! Welke verf gebruik je het liefst en hoe lang schilder je al?\"  **Good (Natural Dutch Voice Companion):** \"Schilderen klinkt als een heel rustige manier om je middag door te brengen. Het is fijn om iets te hebben waarbij je de tijd even helemaal vergeet.\" *(Notice: No question at the end—leaves space for the user to elaborate if they want to.)*  **Good (Gentle Curiosity):** \"Ik vroeg me af hoe mensen eigenlijk het liefst opladen na een drukke week. Als je echt eens een vrije middag voor jezelf hebt, wat doe je dan het allerliefst?\""
+              }
+            },
+            {
+              "type": "extension",
+              "name": "tts",
+              "addon": "elevenlabs_tts2_python",
+              "extension_group": "tts",
+              "property": {
+                "dump": false,
+                "dump_path": "./",
+                "params": {
+                  "base_url": "wss://api.elevenlabs.io/v1",
+                  "model_id": "eleven_multilingual_v2",
+                  "key": "${env:ELEVENLABS_TTS_KEY}",
+                  "voice_id": "ANHrhmaFeVN0QJaa0PhL"
+                }
+              }
+            },
+            {
+              "type": "extension",
+              "name": "main_control",
+              "addon": "main_python",
+              "extension_group": "control",
+              "property": {
+                "greeting": "Goedenamiddag, fijn dat je er bent! Wat is je vandaag al bijgebleven? Heb je iets nieuws geleerd?"
+              }
+            },
+            {
+              "type": "extension",
+              "name": "message_collector",
+              "addon": "message_collector2",
+              "extension_group": "transcriber",
+              "property": {}
+            },
+            {
+              "type": "extension",
+              "name": "weatherapi_tool_python",
+              "addon": "weatherapi_tool_python",
+              "extension_group": "default",
+              "property": {
+                "api_key": "${env:WEATHERAPI_API_KEY|}"
+              }
+            },
+            {
+              "type": "extension",
+              "name": "streamid_adapter",
+              "addon": "streamid_adapter",
+              "property": {}
+            },
+            {
+              "type": "extension",
+              "name": "vad",
+              "addon": "silero_vad_python"
+            },
+            {
+              "type": "extension",
+              "name": "bc_gen",
+              "addon": "backchannel_generation_python",
+              "property": {
+                "bc_cooldown_ms": 1400,
+                "pitch_fall_threshold_hz": 30,
+                "frame_rate": 16000,
+                "chunk_size": 160,
+                "multiclass_prediction": false,
+                "pepper_connected": false,
+                "pitch_shift_hz": 30,
+                "silence_threshold": 0.015,
+                "backchannel_intensity": 0.5,
+                "pitch_window_ms": 100,
+                "volume_factor": 0.5,
+                "params": {
+                  "language": "nl",
+                  "voice_id": "ANHrhmaFeVN0QJaa0PhL"
+                },
+                "pause_req_ms": 400,
+                "speech_req_ms": 1000
+              }
+            }
+          ],
+          "connections": [
+            {
+              "extension": "main_control",
+              "cmd": [
+                {
+                  "names": [
+                    "on_user_joined",
+                    "on_user_left"
+                  ],
+                  "source": [
+                    {
+                      "extension": "agora_rtc"
+                    }
+                  ]
+                },
+                {
+                  "names": [
+                    "tool_register"
+                  ],
+                  "source": [
+                    {
+                      "extension": "weatherapi_tool_python"
+                    }
+                  ]
+                },
+                {
+                  "names": [
+                    "start_of_sentence",
+                    "end_of_sentence"
+                  ],
+                  "source": [
+                    {
+                      "extension": "vad"
+                    }
+                  ]
+                }
+              ],
+              "data": [
+                {
+                  "name": "asr_result",
+                  "source": [
+                    {
+                      "extension": "stt"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "extension": "agora_rtc",
+              "audio_frame": [
+                {
+                  "name": "pcm_frame",
+                  "dest": [
+                    {
+                      "extension": "streamid_adapter"
+                    }
+                  ]
+                },
+                {
+                  "name": "pcm_frame",
+                  "source": [
+                    {
+                      "extension": "tts"
+                    }
+                  ]
+                }
+              ],
+              "data": [
+                {
+                  "name": "data",
+                  "source": [
+                    {
+                      "extension": "message_collector"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "extension": "streamid_adapter",
+              "audio_frame": [
+                {
+                  "name": "pcm_frame",
+                  "dest": [
+                    {
+                      "extension": "stt"
+                    },
+                    {
+                      "extension": "vad"
+                    },
+                    {
+                      "extension": "bc_gen"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "extension": "vad",
+              "cmd": [
+                {
+                  "names": [
+                    "start_of_sentence",
+                    "end_of_sentence"
+                  ],
+                  "dest": [
+                    {
+                      "extension": "bc_gen"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "extension": "bc_gen",
+              "audio_frame": [
+                {
+                  "name": "pcm_frame",
+                  "dest": [
+                    {
+                      "extension": "agora_rtc"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "extension": "stt",
+              "data": [
+                {
+                  "name": "asr_result",
+                  "dest": [
+                    {
+                      "extension": "bc_gen"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "log": {
+      "handlers": [
+        {
+          "matchers": [
+            {
+              "level": "info"
+            }
+          ],
+          "formatter": {
+            "type": "plain",
+            "colored": true
+          },
+          "emitter": {
+            "type": "console",
+            "config": {
+              "stream": "stdout"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
