@@ -99,7 +99,7 @@
             {
               "type": "extension",
               "name": "vad",
-              "addon": "silero_vad_python"
+              "addon": "ten_vad_python"
             },
             {
               "type": "extension",
@@ -123,6 +123,17 @@
                 },
                 "pause_req_ms": 400,
                 "speech_req_ms": 1000
+              }
+            },
+            {
+              "type": "extension",
+              "name": "pepper_movement",
+              "addon": "pepper_movement_python",
+              "property": {
+                "ip_address": "192.168.0.114",
+                "bridge_port": 5001,
+                "bridge_host": "127.0.0.1",
+                "pepper_ssh_user": "nao"
               }
             }
           ],
@@ -248,6 +259,16 @@
                   "dest": [
                     {
                       "extension": "agora_rtc"
+                    }
+                  ]
+                }
+              ],
+              "data": [
+                {
+                  "name": "backchannel_movement",
+                  "dest": [
+                    {
+                      "extension": "pepper_movement"
                     }
                   ]
                 }

@@ -3,21 +3,23 @@
 # Licensed under the Apache License, Version 2.0.
 # See the LICENSE file for more information.
 #
+import asyncio
+
+from pydantic import BaseModel
 from ten_runtime import (
-    AudioFrame,
-    VideoFrame,
     AsyncExtension,
     AsyncTenEnv,
+    AudioFrame,
     Cmd,
-    StatusCode,
     CmdResult,
     Data,
     LogLevel,
+    StatusCode,
+    VideoFrame,
 )
 
-import asyncio
-from pydantic import BaseModel
 from .pepper_client import PepperClient
+
 
 class MovementConfig(BaseModel):
     ip_address: str = "192.168.0.114"
@@ -41,7 +43,7 @@ class Extension(AsyncExtension):
         try:
             self._bridge_process = await asyncio.create_subprocess_exec(
                 "python3",
-                "/app/pepper_naoqi_bridge/main.py",
+                "../../voice-assistant-with-ten-vad/pepper_naoqi_bridge/main.py",
                 "--ip",
                 self.config.ip_address,
                 stdout=asyncio.subprocess.PIPE,
@@ -75,7 +77,7 @@ class Extension(AsyncExtension):
         try:
             await asyncio.wait_for(self._bridge_ready.wait(), timeout=60.0)
             ten_env.log_info("[pepper_movement] Bridge is ready")
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return_code = self._bridge_process.returncode if self._bridge_process else None
             ten_env.log_error(
                 f"[pepper_movement] Bridge startup timeout (returncode={return_code})"
@@ -111,7 +113,7 @@ class Extension(AsyncExtension):
             try:
                 await asyncio.wait_for(self._bridge_process.wait(), timeout=5.0)
                 ten_env.log_info("[pepper_movement] Bridge process terminated")
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 self._bridge_process.kill()
                 ten_env.log_warn("[pepper_movement] Bridge process killed")
 
@@ -120,7 +122,7 @@ class Extension(AsyncExtension):
 
     async def on_cmd(self, ten_env: AsyncTenEnv, cmd: Cmd) -> None:
         cmd_name = cmd.get_name()
-        ten_env.log(LogLevel.DEBUG, "on_cmd name {}".format(cmd_name))
+        ten_env.log(LogLevel.DEBUG, f"on_cmd name {cmd_name}")
 
         # IMPLEMENT: process cmd
 
@@ -129,7 +131,7 @@ class Extension(AsyncExtension):
 
     async def on_data(self, ten_env: AsyncTenEnv, data: Data) -> None:
         data_name = data.get_name()
-        ten_env.log(LogLevel.DEBUG, "on_data name {}".format(data_name))
+        ten_env.log(LogLevel.DEBUG, f"on_data name {data_name}")
 
         # IMPLEMENT: process data
 
@@ -143,7 +145,7 @@ class Extension(AsyncExtension):
                 ten_env.log_info(f"Sent movement command to bridge: {text}")
             except Exception as e:
                 ten_env.log_error(f"Failed to send movement command to bridge: {e}")
-        
+
         if data_name == "backchannel_movement":
             try:
                 await self._client.send_message("_BACKCHANNEL_MOVEMENT")
@@ -156,7 +158,7 @@ class Extension(AsyncExtension):
         self, ten_env: AsyncTenEnv, audio_frame: AudioFrame
     ) -> None:
         audio_frame_name = audio_frame.get_name()
-        ten_env.log(LogLevel.DEBUG, "on_audio_frame name {}".format(audio_frame_name))
+        ten_env.log(LogLevel.DEBUG, f"on_audio_frame name {audio_frame_name}")
 
         # IMPLEMENT: process audio frame
 
@@ -164,7 +166,7 @@ class Extension(AsyncExtension):
         self, ten_env: AsyncTenEnv, video_frame: VideoFrame
     ) -> None:
         video_frame_name = video_frame.get_name()
-        ten_env.log(LogLevel.DEBUG, "on_video_frame name {}".format(video_frame_name))
+        ten_env.log(LogLevel.DEBUG, f"on_video_frame name {video_frame_name}")
 
         # IMPLEMENT: process video frame
 
